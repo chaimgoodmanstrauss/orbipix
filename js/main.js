@@ -411,7 +411,7 @@ $('#save').onclick = () => {
   view.render();
   $('#pattern').toBlob(b => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(b); a.download = `orbipix-${(model.getSignature() || 'none').replace(/\*/g, 'S')}.png`;
+    a.href = URL.createObjectURL(b); a.download = `orbiscope-${(model.getSignature() || 'none').replace(/\*/g, 'S')}.png`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 };
@@ -499,7 +499,7 @@ function collectState() {
 }
 async function copyState() {
   const st = collectState();
-  const text = `Orbipix state (${st.saved}):\n${JSON.stringify(st)}`;
+  const text = `Orbiscope state (${st.saved}):\n${JSON.stringify(st)}`;
   try { await navigator.clipboard.writeText(text); $('#hint').textContent = 'State copied — paste it into the Claude session.'; }
   catch { prompt('Copy this state:', text); }
 }

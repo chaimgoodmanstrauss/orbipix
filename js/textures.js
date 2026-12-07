@@ -96,6 +96,6 @@ export function makeDefaultPicture(w = 1200, h = 900) {
   }
   // a word, which reads wrong in every mirror image
   g.font = 'bold 120px Georgia, serif'; g.fillStyle = '#fbfaf6'; g.strokeStyle = '#1a1a1f'; g.lineWidth = 6;
-  g.strokeText('Orbipix', w * 0.06, h * 0.2); g.fillText('Orbipix', w * 0.06, h * 0.2);
+  g.strokeText('Orbiscope', w * 0.06, h * 0.2); g.fillText('Orbiscope', w * 0.06, h * 0.2);
   return cv;
 }

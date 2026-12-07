@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbipix</title>
+<title>Orbiscope</title>
 <meta name="description" content="Turn any bitmap into a symmetric pattern: each orbit's colour is a weighted average over the image, with a brushable contravariant mask.">
 <link rel="stylesheet" href="css/orbipix.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23e0785a' stroke='%231a1a1f' stroke-width='2'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23ffd257'/%3E%3Cpath d='M2 24 Q10 14 18 22 T30 20 V30 H2Z' fill='%233f7d5c'/%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="top">
-  <h1>Orbipix</h1>
+  <h1>Orbiscope</h1>
   <nav class="tabs" role="tablist" aria-label="panels">
     <button role="tab" data-tab="image" aria-selected="true">Image</button>
     <button role="tab" data-tab="shape" aria-selected="false">Shape</button>
@@ -21,8 +21,11 @@
   </nav>
   <div class="credits">
     <a class="badge badge-mt" href="https://themagictheorem.com" target="_blank" rel="noopener">The Magic Theorem</a>
-    <span class="badge" title="Orbipix is built on Orbiscope's orbifold engine">Built on <b>Orbiscope</b></span>
-    <a class="badge" href="https://symmhub.github.io/SymmHub/" target="_blank" rel="noopener" title="Orbipix is based on SymmHub">Based on <b>SymmHub</b></a>
+    <!-- STUB: "Built on" reference, to be filled in later (was "Built on Orbiscope") -->
+    <a class="badge" href="#" title="to be filled in">Built on <b>…</b></a>
+    <a class="badge" href="https://symmhub.github.io/SymmHub/" target="_blank" rel="noopener" title="Orbiscope is based on SymmHub">Based on <b>SymmHub</b></a>
+    <span class="credits-and">and</span>
+    <a class="badge" href="/uark/geometrization/" target="_blank" rel="noopener" title="the original orbifold geometrization app (from the old UArk site)"><b>orbifold geometrization</b></a>
   </div>
 </header>
 
@@ -103,7 +106,7 @@
 
     <details class="fold" open>
       <summary>How it works</summary>
-      <p>A symmetry splits the plane into <b>orbits</b>: sets of points that must share one colour. Orbipix colours each orbit of the pattern with a <b>weighted average</b> of the image over the same orbit, with weights from a <b>mask</b>.</p>
+      <p>A symmetry splits the plane into <b>orbits</b>: sets of points that must share one colour. Orbiscope colours each orbit of the pattern with a <b>weighted average</b> of the image over the same orbit, with weights from a <b>mask</b>.</p>
       <p>There are two kinds of mask. A <b>height map</b> (the default) stands over the image: each orbit shows its highest copies, and level ones are averaged, so the flat start averages every copy. Brushing raises or lowers it, and it stays with the image when the symmetry changes.</p>
       <p>A <b>contravariant</b> mask starts as the fundamental domain: weight 1 inside, 0 outside, so you get the usual tiling. <b>Feather</b> softens its edges, so neighbouring copies blend instead of meeting at a seam.</p>
       <p>The mask is <b>contravariant</b>: the weights over each orbit add up to one. <b>Adjust image</b> lays the image over the pattern where it lies, faint where its weight is low. There, <b>Brush</b> raises the weight under it and lowers the rest of each orbit to match, pulling that part of the image into the pattern, wherever it is, in as many pieces as you like. <b>Erase</b> does the opposite.</p>
@@ -125,5 +128,6 @@
 
 <div id="drop" class="drop" hidden>Drop an image</div>
 <script type="module" src="js/main.js"></script>
+<script src="https://chaimgoodmanstrauss.com/under-construction.js" defer></script>
 </body>
 </html>
