@@ -34,6 +34,16 @@ button { font: inherit; color: inherit; }
 .badge { display: inline-block; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.2; background: var(--card); }
 .badge:hover { background: var(--ink); color: var(--paper); }
 .credits-and { font-size: 15px; color: var(--ink); }
+.credits-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.credits-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; }
+.gallery-slot { display: flex; gap: 6px; align-items: center; }
+/* the site's gallery button and under-construction sign, moved here above the SymmHub / orbifold geometrization badges */
+.gallery-slot #cgs-gallery-btn, .gallery-slot #cgs-uc { position: static !important; }
+/* the "grandpa" legacy-code sign (gallery/old-version.js) on the SymmHub and orbifold geometrization badges (user, 2026-12-07);
+   hovering it shows the kit's info box "human legacy code" at once (data-info-delay="0") */
+.badge-legacy { display: inline-flex; align-items: center; gap: 7px; padding-left: 8px; }
+.badge-legacy .legacy { width: 26px; height: 26px; flex: none; margin: -4px 0; }
+.badge-legacy .legacy svg { width: 100%; height: 100%; display: block; }
 .badge-mt { font-size: 17px; font-weight: 650; background: var(--ink); color: var(--paper); }
 .badge-mt:hover { background: #2e7d71; border-color: #2e7d71; }
 @media (max-width: 760px) { .credits { margin-left: 0; width: 100%; } .badge { font-size: 14px; padding: 6px 12px; } .badge-mt { font-size: 15px; } }

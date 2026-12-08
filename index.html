@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbiscope</title>
 <meta name="description" content="Turn any bitmap into a symmetric pattern: each orbit's colour is a weighted average over the image, with a brushable contravariant mask.">
+<link rel="stylesheet" href="https://chaimgoodmanstrauss.com/cgs-ui.css?v=2026120723">
+<script src="https://chaimgoodmanstrauss.com/cgs-ui.js?v=2026120723"></script>
 <link rel="stylesheet" href="css/orbipix.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23e0785a' stroke='%231a1a1f' stroke-width='2'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23ffd257'/%3E%3Cpath d='M2 24 Q10 14 18 22 T30 20 V30 H2Z' fill='%233f7d5c'/%3E%3C/svg%3E">
 <script type="importmap">
@@ -23,9 +25,14 @@
     <a class="badge badge-mt" href="https://themagictheorem.com" target="_blank" rel="noopener">The Magic Theorem</a>
     <!-- STUB: "Built on" reference, to be filled in later (was "Built on Orbiscope") -->
     <a class="badge" href="#" title="to be filled in">Built on <b>…</b></a>
-    <a class="badge" href="https://symmhub.github.io/SymmHub/" target="_blank" rel="noopener" title="Orbiscope is based on SymmHub">Based on <b>SymmHub</b></a>
-    <span class="credits-and">and</span>
-    <a class="badge" href="/uark/geometrization/" target="_blank" rel="noopener" title="the original orbifold geometrization app (from the old UArk site)"><b>orbifold geometrization</b></a>
+    <div class="credits-stack">
+      <div class="gallery-slot" id="gallery-slot"></div><!-- the site's gallery button is moved here (see script below) -->
+      <div class="credits-row">
+        <a class="badge badge-legacy" href="https://symmhub.github.io/SymmHub/" target="_blank" rel="noopener" data-tip="Orbiscope is based on SymmHub"><span class="legacy" data-info="human legacy code" data-info-delay="0" aria-label="human legacy code" role="img"><svg viewBox="5 5 90 90" aria-hidden="true"><defs><clipPath id="legacy-clip1"><path d="M50 6.5 93.5 50 50 93.5 6.5 50Z"/></clipPath></defs><path d="M50 4 96 50 50 96 4 50Z" fill="#e9e9e9" stroke="#9a9a9a" stroke-width="2.5" stroke-linejoin="round"/><g clip-path="url(#legacy-clip1)"><g transform="translate(50 51) scale(.6) translate(-51 -52)"><g fill="none" stroke="#3a3a3a" stroke-linecap="round" stroke-linejoin="round"><path d="M60 26 C42 6 16 18 20 52" stroke-width="15"/><path d="M20 54 L12 92" stroke-width="12"/><path d="M23 54 L38 72 L36 92" stroke-width="12"/><path d="M44 22 L56 44 L74 50" stroke-width="9"/><path d="M70 54 C68 42 82 40 82 52 L90 93" stroke-width="6"/></g><circle cx="72" cy="31" r="11" fill="#3a3a3a"/></g></g></svg></span>Based on <b>SymmHub</b></a>
+        <span class="credits-and">and</span>
+        <a class="badge badge-legacy" href="/uark/geometrization/" target="_blank" rel="noopener" data-tip="the original orbifold geometrization app (from the old UArk site)"><span class="legacy" data-info="human legacy code" data-info-delay="0" aria-label="human legacy code" role="img"><svg viewBox="5 5 90 90" aria-hidden="true"><defs><clipPath id="legacy-clip2"><path d="M50 6.5 93.5 50 50 93.5 6.5 50Z"/></clipPath></defs><path d="M50 4 96 50 50 96 4 50Z" fill="#e9e9e9" stroke="#9a9a9a" stroke-width="2.5" stroke-linejoin="round"/><g clip-path="url(#legacy-clip2)"><g transform="translate(50 51) scale(.6) translate(-51 -52)"><g fill="none" stroke="#3a3a3a" stroke-linecap="round" stroke-linejoin="round"><path d="M60 26 C42 6 16 18 20 52" stroke-width="15"/><path d="M20 54 L12 92" stroke-width="12"/><path d="M23 54 L38 72 L36 92" stroke-width="12"/><path d="M44 22 L56 44 L74 50" stroke-width="9"/><path d="M70 54 C68 42 82 40 82 52 L90 93" stroke-width="6"/></g><circle cx="72" cy="31" r="11" fill="#3a3a3a"/></g></g></svg></span><b>orbifold geometrization</b></a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -129,5 +136,7 @@
 <div id="drop" class="drop" hidden>Drop an image</div>
 <script type="module" src="js/main.js"></script>
 <script src="https://chaimgoodmanstrauss.com/under-construction.js" defer></script>
+<script src="https://chaimgoodmanstrauss.com/gallery-button.js" data-in="h1" data-in-max="700" defer></script>
+<script>addEventListener("DOMContentLoaded", () => { const s = document.getElementById("gallery-slot"); for (const id of ["cgs-uc", "cgs-gallery-btn"]) { const e = document.getElementById(id); if (e && s) s.appendChild(e); } });</script>
 </body>
 </html>
