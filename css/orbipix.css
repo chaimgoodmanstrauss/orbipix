@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; }
 /* the site's gallery button and under-construction sign, moved here above the SymmHub / orbifold geometrization badges */
 .gallery-slot #cgs-gallery-btn, .gallery-slot #cgs-uc { position: static !important; }
 /* the "grandpa" legacy-code sign (gallery/old-version.js) on the SymmHub and orbifold geometrization badges (user, 2026-12-07);
-   hovering it shows the kit's info box "human legacy code" at once (data-info-delay="0") */
+   hovering it shows the kit's info box "legacy code" at once (data-info-delay="0") */
 .badge-legacy { display: inline-flex; align-items: center; gap: 7px; padding-left: 8px; }
 .badge-legacy .legacy { width: 26px; height: 26px; flex: none; margin: -4px 0; }
 .badge-legacy .legacy svg { width: 100%; height: 100%; display: block; }
