@@ -29,6 +29,14 @@ export class FeatureTool {
     Object.assign(this, opts);
     this.drag = null;
     this.pointers = new Map();
+    // momentum on a pan (user, 2026-12-08: "put momentum on drag"): cgsUI.momentum, no friction, no minimum speed;
+    // the fling keeps sliding the view as at the point where the drag let go (this._momAt, css px)
+    this._mom = window.cgsUI?.momentum({ move: (dx, dy) => {
+      const a = this._momAt; if (!a || !this.model.geo) return false;
+      this.view.interacting();
+      this.view.pan(this.view.cssToScreen(a[0], a[1]), this.view.cssToScreen(a[0] + dx, a[1] + dy));
+      this.onRecenter?.();
+    } });
     const el = this.canvas;
     el.addEventListener('pointerdown', e => this._down(e));
     el.addEventListener('pointermove', e => this._move(e));
@@ -161,7 +169,8 @@ export class FeatureTool {
     try { this.canvas.setPointerCapture(e.pointerId); } catch {}
     const [x, y] = this._xy(e);
     this.pointers.set(e.pointerId, [x, y]);
-    if (this.pointers.size === 2) { this._startPinch(); return; }
+    this._mom?.grab(x, y);                       // any press stops a fling
+    if (this.pointers.size === 2) { this._mom?.stop(); this._startPinch(); return; }
     if (e.button !== undefined && e.button !== 0) return;
     const tool = this.getTool ? this.getTool() : 'navigate';
     if (tool !== 'navigate' && this.scene?.img && !e.altKey) {
@@ -261,6 +270,7 @@ export class FeatureTool {
       const u = this.view.cssToScreen(x, y);
       this.view.pan(d.last, u);
       d.last = u;
+      this._mom?.track(x, y);
       this.onRecenter?.();                   // keep the placed image on the canvas as the pattern slides
       this.canvas.style.cursor = 'grabbing';
     } else if (d.kind === 'param') {
@@ -303,6 +313,7 @@ export class FeatureTool {
     this.drag = null;
     if (!d) return;
     const [x, y] = this._xy(e);
+    if (d.kind === 'pan' && d.moved && e.type === 'pointerup') { this._momAt = [x, y]; this._mom?.release(); }
     if (d.kind === 'place') { this.onRecenter?.(); this.onCommit(); return; }
     if (d.kind === 'brush') { this.onCommit(); return; }
     if (d.kind === 'motif') {
