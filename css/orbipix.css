@@ -12,7 +12,7 @@
   --glow: #ffd43b;
   --focus: #3b5bdb;
   --radius: 10px;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--cgs-font);
   color: var(--ink);
   background: var(--paper);
 }
@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; }
 .cell { position: relative; min-width: 22px; padding: 0 3px; text-align: center; border-radius: 5px; cursor: pointer; border-bottom: 3px solid color-mix(in srgb, var(--kc) 55%, transparent); line-height: 1.25; }
 .cell.sel { background: color-mix(in srgb, var(--kc) 14%, transparent); }
 .cell.lit { background: var(--glow); }
-.cells .empty { font: 14px ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+.cells .empty { font: 14px var(--cgs-font); color: var(--muted); }
 .caret { width: 2px; height: 28px; background: var(--ink); opacity: 0; margin: 0 -1px; }
 .cells:focus .caret { opacity: 1; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
