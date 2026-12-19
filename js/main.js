@@ -160,11 +160,11 @@ const tool = new FeatureTool({ ...toolOpts, view, canvas: $('#pattern'), tip: $(
 
 
 // ── keeping things near the middle ──────────────────────────────────────
-// (1) the view: if the canvas centre has wandered out of the fundamental domain, change world
+// (1) the view: if the canvas center has wandered out of the fundamental domain, change world
 //     coordinates by the (orientation-preserving) group element that brings it back. The pattern
 //     is invariant, so nothing on screen moves; the placed image gets the inverse element so it stays
 //     put too. Long pans then never drift towards the hyperbolic rim, where precision runs out.
-// (2) the image: make the copy of the image that best covers the canvas centre the placed one.
+// (2) the image: make the copy of the image that best covers the canvas center the placed one.
 function recenterAll() {
   const g = model.geo;
   if (!g || !g.faces.length) return;

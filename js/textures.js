@@ -34,7 +34,7 @@ export function makeCommaCanvas(size = 256) {
   return cv;
 }
 
-// small preview for the side panel / legend (CSS-coloured)
+// small preview for the side panel / legend (CSS-colored)
 export function commaSVG(fill, stroke, size = 22) {
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><path d="M62 30C80 34 84 56 70 66C62 74 52 80 40 86C30 90 20 90 14 86C28 84 40 76 46 66C34 62 32 44 42 36C47 31 55 29 62 30Z" fill="${fill}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"/><circle cx="59" cy="44" r="5" fill="#fbfaf6"/></svg>`;
 }

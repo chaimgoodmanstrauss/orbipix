@@ -3,10 +3,10 @@
 //
 // The method (see NOTES.md): every output pixel p is folded into the fundamental
 // domain F, giving f. Its orbit, as far as the bitmap is concerned, is
-// { g(f) : g in G, g(f) lies on the image }. The output colour is the weighted
+// { g(f) : g in G, g(f) lies on the image }. The output color is the weighted
 // average of the image over that orbit, weights from the mask. So we need the
 // finitely many g whose tile g(F) meets the image: `enumerate` finds them by a
-// breadth-first walk over tiles, starting from the tile under the image centre.
+// breadth-first walk over tiles, starting from the tile under the image center.
 //
 // Elements:
 //   2D (disk, plane):  { M: [a, b, c, d] (complex [re, im]), conj }
@@ -45,7 +45,7 @@ export function planeOfUV(place, img, uv) {
   if (place.flip) s = [s[0], -s[1]];
   return C.add(place.c, C.mul(place.a, s));
 }
-// The placement may also carry an isometry `iso` of the world (a group element after re-centring,
+// The placement may also carry an isometry `iso` of the world (a group element after re-centering,
 // see Scene.recenter): world = iso(image frame). 2D: an element { M, conj }; sphere: { R }.
 export function toImageFrame(mode, place, x) { return place.iso ? applyE(mode, invertE(mode, place.iso), x) : x; }
 export function fromImageFrame(mode, place, x) { return place.iso ? applyE(mode, place.iso, x) : x; }
@@ -180,7 +180,7 @@ export function enumerate(geo, place, img, { max = MAX_COPIES, feather = 0 } = {
   const rim = [];
   for (let i = 0; i < 16; i++) { const t = i / 16; rim.push([t, 0], [1, t], [1 - t, 1], [0, 1 - t]); }
   const ib = sph ? null : bbox(rim.map(uv => worldOfUV(mode, place, img, uv)));
-  let texel = 2 * C.abs(place.a) / Math.max(img.w, img.h);           // world units per image pixel (at its centre)
+  let texel = 2 * C.abs(place.a) / Math.max(img.w, img.h);           // world units per image pixel (at its center)
   if (!sph && place.iso) texel *= deriv2E(place.iso, place.c);       // place.c is a point of the image frame
 
   // `near`: tiles that come within the feather radius of F (only they get weight from the
@@ -195,7 +195,7 @@ export function enumerate(geo, place, img, { max = MAX_COPIES, feather = 0 } = {
     return false;
   };
 
-  // start from the tile under the image centre
+  // start from the tile under the image center
   let start = identity(mode);
   const ctr = worldOfUV(mode, place, img, [0.5, 0.5]);
   const r = (mode !== 'hyp' || ctr[0] * ctr[0] + ctr[1] * ctr[1] < 1) ? geo.reduce(ctr) : null;

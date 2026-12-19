@@ -22,7 +22,7 @@ in vec2 aPos; void main(){ gl_Position = vec4(aPos, 0., 1.); }`;
 const PRE = COMMON + `
 uniform vec2 uMS;            // mask size in pixels
 out vec4 outColor;
-// world point of mask pixel centre y (false: off the hyperbolic disk)
+// world point of mask pixel center y (false: off the hyperbolic disk)
 bool worldOfPx(vec2 y, out vec2 p, out vec3 P){
   vec2 z = planeOfUV(y / uMS);
   p = z; P = vec3(0.);
@@ -40,7 +40,7 @@ void main(){
 
 const BRUSH = PRE + `
 uniform sampler2D uOld;
-uniform vec4 uDabs[${MAX_DABS}];   // centre (mask px), radius (mask px), strength
+uniform vec4 uDabs[${MAX_DABS}];   // center (mask px), radius (mask px), strength
 uniform int uNDab;
 uniform float uSign;
 uniform int uContra;               // 0: a height map — just raise or lower what is under the brush

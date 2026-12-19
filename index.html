@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbiscope</title>
-<meta name="description" content="Turn any bitmap into a symmetric pattern: each orbit's colour is a weighted average over the image, with a brushable contravariant mask.">
+<!-- og:begin (link previews; written by claude-code-sessions/og-tags.py, edit there) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chaim Goodman-Strauss">
+<meta property="og:title" content="Orbiscope">
+<meta property="og:description" content="Pictures in the hyperbolic plane.">
+<meta property="og:url" content="https://chaimgoodmanstrauss.com/orbipix/">
+<meta property="og:image" content="https://chaimgoodmanstrauss.com/icons/orbipix.jpg?v=38c12b07">
+<meta property="og:image:alt" content="Orbiscope">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Pictures in the hyperbolic plane.">
+<!-- og:end -->
 <link rel="stylesheet" href="https://chaimgoodmanstrauss.com/cgs-ui.css?v=2026120723">
 <script src="https://chaimgoodmanstrauss.com/cgs-ui.js?v=2026120723"></script>
 <link rel="stylesheet" href="css/orbipix.css">
@@ -96,7 +106,7 @@
     <div class="panel" data-tab-only="shape" hidden>
       <div class="legend">
         <span class="lg"><i class="sw mirror"></i> mirror</span>
-        <span class="lg"><i class="sw glued"></i> same colour: glued</span>
+        <span class="lg"><i class="sw glued"></i> same color: glued</span>
       </div>
       <div id="params" class="params"></div>
     </div>
@@ -107,9 +117,9 @@
 
     <details class="fold" open>
       <summary>How it works</summary>
-      <p>A symmetry splits the plane into <b>orbits</b>: sets of points that must share one colour. Orbiscope colours each orbit of the pattern with a <b>weighted average</b> of the image over the same orbit, with weights from a <b>mask</b>.</p>
+      <p>A symmetry splits the plane into <b>orbits</b>: sets of points that must share one color. Orbiscope colors each orbit of the pattern with a <b>weighted average</b> of the image over the same orbit, with weights from a <b>mask</b>.</p>
       <p>There are two kinds of mask. A <b>height map</b> (the default) stands over the image: each orbit shows its highest copies, and level ones are averaged, so the flat start averages every copy. Brushing raises or lowers it, and it stays with the image when the symmetry changes.</p>
-      <p>A <b>contravariant</b> mask starts as the fundamental domain: weight 1 inside, 0 outside, so you get the usual tiling. <b>Feather</b> softens its edges, so neighbouring copies blend instead of meeting at a seam.</p>
+      <p>A <b>contravariant</b> mask starts as the fundamental domain: weight 1 inside, 0 outside, so you get the usual tiling. <b>Feather</b> softens its edges, so neighboring copies blend instead of meeting at a seam.</p>
       <p>The mask is <b>contravariant</b>: the weights over each orbit add up to one. <b>Adjust image</b> lays the image over the pattern where it lies, faint where its weight is low. There, <b>Brush</b> raises the weight under it and lowers the rest of each orbit to match, pulling that part of the image into the pattern, wherever it is, in as many pieces as you like. <b>Erase</b> does the opposite.</p>
       <p>It is redrawn from the domain whenever the signature changes.</p>
     </details>

@@ -7,7 +7,7 @@
 //             contravariant: each orbit shows the copies standing highest (level ones
 //             averaged), so it starts flat = every copy averaged. Brushing raises or lowers
 //             it. It belongs to the image: it stays when the symmetry changes.
-//   contravariant ('mean')  weights summing to one over each orbit; the colour is their
+//   contravariant ('mean')  weights summing to one over each orbit; the color is their
 //             weighted average. It starts as the feathered fundamental domain, brushing is
 //             contravariant (patent, "Masks"), and it goes back to the domain whenever the
 //             signature changes.
@@ -42,7 +42,7 @@ export class Scene {
     let el = src, w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height;
     let pixels = null, whiteBackground = false;
     if (!video) {
-      // still images: scaled down if big; transparency kept (as weight), transparent colour = white;
+      // still images: scaled down if big; transparency kept (as weight), transparent color = white;
       // a white background (white all along the edge, flood-filled inwards) counts as transparent
       const k = Math.min(1, MAX_IMG / Math.max(w, h));
       const c = document.createElement('canvas');
@@ -93,7 +93,7 @@ export class Scene {
     this.emit('place');
   }
   // Pull the image back to the canvas: of all the copies of the image (the image moved by the group),
-  // take the one that best covers world point x0 (the canvas centre) — x0 deepest inside it — and
+  // take the one that best covers world point x0 (the canvas center) — x0 deepest inside it — and
   // make it the placed copy by composing the placement's isometry with that group element. The
   // pattern does not change (the mask moves with the image; a domain-shaped contravariant mask is
   // baked first, since it belongs to the domain, not the image). Returns whether it moved.
@@ -105,7 +105,7 @@ export class Scene {
     const els = this.elements().list;
     const r = g.reduce(x0);
     if (!els.length || !r.ok) return false;
-    const depth = uv => Math.max(Math.abs(uv[0] - 0.5), Math.abs(uv[1] - 0.5));   // 0 at the centre, 0.5 at the edge
+    const depth = uv => Math.max(Math.abs(uv[0] - 0.5), Math.abs(uv[1] - 0.5));   // 0 at the center, 0.5 at the edge
     const cur = depth(uvOfWorld(mode, pl, this.img, x0));
     let best = null;
     for (const E of els) {
@@ -126,11 +126,11 @@ export class Scene {
     this._canonHyp();
     this._invalidate(); if (!silent) this.emit('place');
   }
-  // In the disk the image's centre is kept at the origin of its own frame (c = 0), and where it sits is
+  // In the disk the image's center is kept at the origin of its own frame (c = 0), and where it sits is
   // carried wholly by the isometry iso. Moves are isometries, so the image can never leave the disk.
   // A placement with c ≠ 0 (old states, links, the plane-style pin after a change of geometry) is
   // re-expressed: frame ← τ_c (the disk translation taking 0 to c), a ← a / (1 − |c|²), exact at the
-  // centre. One with c outside the disk cannot be seen at all and is refitted.
+  // center. One with c outside the disk cannot be seen at all and is refitted.
   _canonHyp() {
     const pl = this.place;
     if (!pl || pl.mode !== 'hyp' || !pl.c) return;
@@ -143,7 +143,7 @@ export class Scene {
   // move / scale / turn about an image-plane point
   movePlace(dz) { this.setPlace({ c: C.add(this.place.c, dz) }); }
   scalePlace(f, about) {
-    if (this.place.mode === 'hyp') {        // scale about the centre, then slide rigidly so `about` stays put
+    if (this.place.mode === 'hyp') {        // scale about the center, then slide rigidly so `about` stays put
       const z = C.add(this.place.c, C.scale(C.sub(about, this.place.c), f));
       this.setPlace({ a: C.scale(this.place.a, f) }, { silent: true });
       const E = C.abs(z) < 0.999 && C.abs(about) < 0.999 ? hypSlide(z, about) : null;
@@ -162,7 +162,7 @@ export class Scene {
     if (mode !== 'hyp' && mode !== 'sph') { this.movePlace(C.sub(to, from)); return; }
     const E = mode === 'hyp' ? hypSlide(from, to) : sphSlide(worldOfPlane('sph', from, this.place.pole || 1), worldOfPlane('sph', to, this.place.pole || 1));
     if (!E) return;
-    if (mode === 'hyp') {                    // keep the image's centre off the very rim (it is re-centred on release)
+    if (mode === 'hyp') {                    // keep the image's center off the very rim (it is re-centered on release)
       const iso = compose('hyp', this.place.iso || identity('hyp'), E), w = applyE('hyp', iso, this.place.c);
       if (w[0] * w[0] + w[1] * w[1] > 0.995 * 0.995) return;
     }
@@ -216,7 +216,7 @@ export class Scene {
   static kindOf(avg) { return avg === 'mean' ? 'contra' : 'height'; }
   // back to the starting mask of the current kind
   resetMask(silent) { this.maskMode = 'domain'; this.maskVersion++; if (!silent) this.emit('mask'); }
-  // choose how orbits are coloured; switching between the two kinds starts that kind afresh
+  // choose how orbits are colored; switching between the two kinds starts that kind afresh
   setAveraging(avg) {
     this.settings.avg = avg;
     const k = Scene.kindOf(avg);
@@ -266,7 +266,7 @@ export class Scene {
   }
 }
 
-// In place on RGBA bytes: transparent pixels take the colour white (keeping their alpha); and if the
+// In place on RGBA bytes: transparent pixels take the color white (keeping their alpha); and if the
 // image's edge is mostly near-white, the near-white region connected to the edge becomes transparent,
 // with a one-pixel soft rim. Returns whether a white background was found.
 const NEAR_WHITE = 232;

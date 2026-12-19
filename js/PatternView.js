@@ -136,7 +136,7 @@ void applyEl(int e, vec2 p, vec3 P, out vec2 q, out vec3 Q, out float gd){
 `;
 
 
-// ── the method: the colour of an orbit, from the image and the mask ──
+// ── the method: the color of an orbit, from the image and the mask ──
 const ORBIT = `
 uniform sampler2D uImg, uMask, uActive;
 uniform int uMaskMode, uNNear;
@@ -150,7 +150,7 @@ float maskAt(vec2 uv){
   float c = texelFetch(uMask, clamp(i + ivec2(0, 1), ivec2(0), M), 0).r, d = texelFetch(uMask, clamp(i + ivec2(1, 1), ivec2(0), M), 0).r;
   return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
-// the orbit of the folded point (p, P): its colour, alpha 0 when no copy lands on the image.
+// the orbit of the folded point (p, P): its color, alpha 0 when no copy lands on the image.
 // pxw: folded world units per output pixel (for the image's mip level).
 // uAvg 0: contravariant mask, the weighted average (claim 1)
 //      1: height map, the average of the copies standing highest (claim 3; all level = average all)
@@ -210,7 +210,7 @@ vec3 sphOfChart(vec2 x){ float r = dot(x, x); return ((1. - r) * uChC + 2. * x.x
 float chartD(vec3 P){ return uMode == 2 ? 1. / max(1. + dot(P, uChC), 1e-4) : 1.; }   // chart units per world unit
 `;
 
-// one texel of the domain texture: the orbit colour of its point
+// one texel of the domain texture: the orbit color of its point
 const CACHE_FS = COMMON + ORBIT + `
 out vec4 outColor;
 void main(){
@@ -227,7 +227,7 @@ void main(){
 const FS = COMMON + ORBIT + `
 uniform sampler2D uMotif, uDom;
 uniform int uNI, uNP;
-uniform vec2 uCenter;      // canvas centre, device px
+uniform vec2 uCenter;      // canvas center, device px
 uniform float uS;          // device px per screen unit
 uniform vec2 uOff;         // screen-unit offset (zoom about pointer)
 uniform vec4 uV0, uV1;     // screen -> world Möbius  (a, b | c, d)
@@ -315,7 +315,7 @@ void main(){
   bool guides = uGuides == 1;
 
   if (uHasImg == 1 && ok) {
-    // the orbit colours, computed once per point of F (the domain texture), looked up at the folded point
+    // the orbit colors, computed once per point of F (the domain texture), looked up at the folded point
     vec2 uvD = (chartOf(p, P) - uChart.xy) / (uChart.zw - uChart.xy);
     float tpw = uDomSize.x / (uChart.z - uChart.x) * chartD(P);
     vec4 c = textureLod(uDom, uvD, log2(max(tpw * pxw, 1.)));
@@ -558,7 +558,7 @@ export class PatternView {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       try {
-        // still images go up as raw bytes (a canvas would lose the colour of transparent pixels)
+        // still images go up as raw bytes (a canvas would lose the color of transparent pixels)
         if (sc.img.pixels) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, sc.img.w, sc.img.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(sc.img.pixels.buffer));
         else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc.img.el);
       } catch (e) { return; }

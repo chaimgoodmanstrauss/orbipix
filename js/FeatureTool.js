@@ -342,7 +342,7 @@ export class FeatureTool {
   }
 
   // drag the comma: the pointer, carried into the grabbed copy's frame, moves the
-  // motif's centre by the same amount; it is folded back into the domain as it goes.
+  // motif's center by the same amount; it is folded back into the domain as it goes.
   _moveMotif(d, x, y) {
     const g = this.model.geo, m = g.comma;
     const w = this.view.screenToWorld(this.view.cssToScreen(x, y));
@@ -504,7 +504,7 @@ export class FeatureTool {
     return hit.params.includes('lattice_c') ? this._startShear(hit, x, y) : this._startParamDrag(hit, x, y, e);
   }
 
-  // ── 2222: drag a folded edge. Shift-drag slides the half-turn centres along it (lattice_c):
+  // ── 2222: drag a folded edge. Shift-drag slides the half-turn centers along it (lattice_c):
   //    a shear of the lattice, the flat pattern's twist. A plain drag changes the lattice
   //    height (lattice_b). The fundamental domain stays put in the world, so the cones on
   //    the grabbed copy of the edge follow the pointer.
@@ -521,7 +521,7 @@ export class FeatureTool {
     if (!w || !d.w0) return;
     if (shift) {
       const along = (w[0] - d.w0[0]) * d.dir[0] + (w[1] - d.w0[1]) * d.dir[1];
-      // right edge: centre (1, c) runs up the edge; left edge: centre (0, −c) runs down its edge,
+      // right edge: center (1, c) runs up the edge; left edge: center (0, −c) runs down its edge,
       // which is the left edge's own direction, so both are + along
       this.model.setParams({ lattice_b: d.start.b, lattice_c: this._clampTwist(d.start.c + along, d.start.b) }, { quick: true });
     } else {

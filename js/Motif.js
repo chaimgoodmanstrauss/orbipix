@@ -4,7 +4,7 @@
 //   2D (disk, plane):  { c:[x,y], A:[a,b,c,d], size }   uv = A·(p − c) / size
 //   sphere:            { c:[x,y,z], e1, e2, size }      uv = ((P − c)·e1, (P − c)·e2) / size
 // uv ∈ [−1,1]² is the motif's square; texture v runs downwards (tuv = (u, −v)/2 + ½).
-// When a move carries the centre out of the domain it is folded back in, and its
+// When a move carries the center out of the domain it is folded back in, and its
 // frame (A or e1,e2) is carried along by the same group element, so the copy
 // under the pointer never jumps or flips.
 
@@ -27,7 +27,7 @@ export function withDefaultFrame(geo, m) {
   return { ...m, A: [1, 0, 0, 1] };
 }
 
-// carry motif m by the group element `word` (its centre and frame together)
+// carry motif m by the group element `word` (its center and frame together)
 export function carry(geo, m, word) {
   if (!word.length) return m;
   if (geo.mode === 'sph') {
@@ -46,7 +46,7 @@ export function carry(geo, m, word) {
   return { ...m, c: q, A: [A[0] * Di[0] + A[1] * Di[2], A[0] * Di[1] + A[1] * Di[3], A[2] * Di[0] + A[3] * Di[2], A[2] * Di[1] + A[3] * Di[3]] };
 }
 
-// fold a motif whose centre may have left the domain back into it
+// fold a motif whose center may have left the domain back into it
 export function settle(geo, m) {
   const r = geo.reduce(m.c);
   if (!r.ok) return null;
